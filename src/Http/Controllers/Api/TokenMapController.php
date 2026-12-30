@@ -55,6 +55,13 @@ final class TokenMapController extends Controller
             ->orderByDesc('created_at')
             ->orderByDesc('token');
 
+        // Core 1.4+ scopes the vault by tenant. Listing every tenant would leak
+        // token identifiers across the isolation boundary that detokenise already
+        // honours. Core 1.2 has no tenant_id column, so the filter stays off.
+        if ($schema->hasColumn($table, 'tenant_id')) {
+            $query->where('tenant_id', $this->currentTenantId());
+        }
+
         return [
             'available' => true,
             'driver' => $driver,
@@ -68,5 +75,20 @@ final class TokenMapController extends Controller
     private function emptyMaps(int $perPage): array
     {
         return (new LengthAwarePaginator([], 0, $perPage, 1))->toArray();
+    }
+
+    private function currentTenantId(): string
+    {
+        $resolverClass = 'Padosoft\\PiiRedactor\\Contracts\\TenantResolver';
+        if (interface_exists($resolverClass) && app()->bound($resolverClass)) {
+            $tenantId = app($resolverClass)->currentTenantId();
+            if (is_string($tenantId) && $tenantId !== '') {
+                return $tenantId;
+            }
+        }
+
+        $configured = config('pii-redactor.tenant.default_id', 'default');
+
+        return is_string($configured) && $configured !== '' ? $configured : 'default';
     }
 }

@@ -4,7 +4,7 @@
       "name": "padosoft/laravel-pii-redactor-admin",
       "enabled": true
     },
-    "strategies": ["mask", "hash", "tokenise", "drop"],
+    "strategies": ["mask", "hash", "tokenise", "drop", "numbered"],
     "snapshot": {
       "enabled": true,
       "default_strategy": "mask",

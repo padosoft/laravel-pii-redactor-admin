@@ -7,6 +7,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pii-redactor: ['1.5.0', '2.0.0']
 
     steps:
       - name: Checkout admin
@@ -30,6 +34,10 @@ jobs:
       - name: Install Composer dependencies
         working-directory: laravel-pii-redactor-admin
         run: composer install --no-interaction --prefer-dist
+
+      - name: Pin core package
+        working-directory: laravel-pii-redactor-admin
+        run: composer update "padosoft/laravel-pii-redactor:${{ matrix.pii-redactor }}" --with-dependencies --no-interaction --prefer-dist
 
       - name: Validate Composer
         working-directory: laravel-pii-redactor-admin
@@ -64,6 +72,7 @@ jobs:
         run: npm run e2e
 
       - name: Fresh Laravel host install smoke
+        if: matrix.pii-redactor == '2.0.0'
         shell: pwsh
         working-directory: laravel-pii-redactor-admin
         run: ./scripts/verify-fresh-laravel-host.ps1 -PackagePath "$PWD" -WorkDir "$env:RUNNER_TEMP/pii-redactor-admin-host"

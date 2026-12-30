@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4bf7b06800716ce6d80409622b91c878",
+    "content-hash": "8a7728e5900b71107c64d09c0d81cb99",
     "packages": [
         {
             "name": "brick/math",
@@ -2418,16 +2418,16 @@
         },
         {
             "name": "padosoft/laravel-pii-redactor",
-            "version": "v1.2.0",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/padosoft/laravel-pii-redactor.git",
-                "reference": "e0170e3869adcfbc3e3c075af96291923f8858fe"
+                "reference": "601bd448d3d1b1148f61af98396b29291fc517de"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/padosoft/laravel-pii-redactor/zipball/e0170e3869adcfbc3e3c075af96291923f8858fe",
-                "reference": "e0170e3869adcfbc3e3c075af96291923f8858fe",
+                "url": "https://api.github.com/repos/padosoft/laravel-pii-redactor/zipball/601bd448d3d1b1148f61af98396b29291fc517de",
+                "reference": "601bd448d3d1b1148f61af98396b29291fc517de",
                 "shasum": ""
             },
             "require": {
@@ -2468,6 +2468,11 @@
                     "Padosoft\\PiiRedactor\\Tests\\": "tests/"
                 }
             },
+            "scripts": {
+                "bench": [
+                    "php benchmarks/DictionaryBenchmark.php"
+                ]
+            },
             "license": [
                 "Apache-2.0"
             ],
@@ -2477,12 +2482,13 @@
                     "email": "lorenzo.padovani@padosoft.com"
                 }
             ],
-            "description": "Italian-first PII redaction pipeline for Laravel: deterministic regex + checksum-validated detectors (codice fiscale, P.IVA, IBAN), pluggable strategies (mask / hash / tokenise / drop), GDPR + EU AI Act ready.",
+            "description": "Italian-first PII redaction pipeline for Laravel: deterministic regex + checksum-validated detectors (codice fiscale, P.IVA, IBAN), application dictionary (people, sites, departments) with numbered placeholders, pluggable strategies (mask / hash / tokenise / drop / numbered), GDPR + EU AI Act ready.",
             "keywords": [
                 "ai-act",
                 "anonymization",
                 "codice-fiscale",
                 "compliance",
+                "dictionary",
                 "gdpr",
                 "iban",
                 "italian",
@@ -2490,15 +2496,17 @@
                 "luhn",
                 "partita-iva",
                 "pii",
+                "placeholders",
                 "pseudonymisation",
+                "pseudonymization",
                 "redaction",
                 "tokenisation"
             ],
             "support": {
-                "source": "https://github.com/padosoft/laravel-pii-redactor/tree/v1.2.0",
+                "source": "https://github.com/padosoft/laravel-pii-redactor/tree/v2.0.0",
                 "issues": "https://github.com/padosoft/laravel-pii-redactor/issues"
             },
-            "time": "2026-05-05T22:54:46+00:00"
+            "time": "2026-12-13T15:01:33+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -3432,16 +3440,16 @@
         },
         {
             "name": "symfony/deprecation-contracts",
-            "version": "v3.7.1",
+            "version": "v3.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/deprecation-contracts.git",
-                "reference": "f3202fa1b5097b0af062dc978b32ecf63404e31d"
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/f3202fa1b5097b0af062dc978b32ecf63404e31d",
-                "reference": "f3202fa1b5097b0af062dc978b32ecf63404e31d",
+                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3",
                 "shasum": ""
             },
             "require": {
@@ -3454,7 +3462,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.7-dev"
+                    "dev-main": "3.8-dev"
                 }
             },
             "autoload": {
@@ -3479,7 +3487,7 @@
             "description": "A generic function and convention to trigger deprecation notices",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.7.1"
+                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.8.1"
             },
             "funding": [
                 {
@@ -3499,7 +3507,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-06-05T06:23:12+00:00"
+            "time": "2026-09-16T14:15:10+00:00",
+            "published-time": "2026-11-04T11:25:34+00:00"
         },
         {
             "name": "symfony/error-handler",
@@ -4271,7 +4280,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00"
+            "time": "2026-04-10T16:19:22+00:00",
+            "published-time": "2026-04-26T14:44:50+00:00"
         },
         {
             "name": "symfony/polyfill-intl-grapheme",
@@ -5776,16 +5786,16 @@
         },
         {
             "name": "symfony/yaml",
-            "version": "v7.4.14",
+            "version": "v7.4.28",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/yaml.git",
-                "reference": "f8f328665ace2370d1e10645b807ba1646dc7dcc"
+                "reference": "fa430197397517102e6b2d70bcddf4286767b71e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/yaml/zipball/f8f328665ace2370d1e10645b807ba1646dc7dcc",
-                "reference": "f8f328665ace2370d1e10645b807ba1646dc7dcc",
+                "url": "https://api.github.com/repos/symfony/yaml/zipball/fa430197397517102e6b2d70bcddf4286767b71e",
+                "reference": "fa430197397517102e6b2d70bcddf4286767b71e",
                 "shasum": ""
             },
             "require": {
@@ -5828,7 +5838,7 @@
             "description": "Loads and dumps YAML files",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/yaml/tree/v7.4.14"
+                "source": "https://github.com/symfony/yaml/tree/v7.4.28"
             },
             "funding": [
                 {
@@ -5848,7 +5858,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-06-08T20:24:16+00:00"
+            "time": "2026-12-29T08:10:43+00:00",
+            "published-time": "2026-12-30T10:57:40+00:00"
         },
         {
             "name": "tijsverkoyen/css-to-inline-styles",
@@ -8938,9 +8949,7 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "padosoft/laravel-pii-redactor": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
@@ -8950,5 +8959,5 @@
     "platform-overrides": {
         "php": "8.3.30"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

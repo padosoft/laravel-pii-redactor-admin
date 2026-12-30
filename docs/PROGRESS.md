@@ -280,3 +280,18 @@
   - Updated README with a table of contents, core package link, Packagist/direct-install notes, local path install notes, screenshots, and release section.
   - Documented Packagist requirements and `v1.0.2` tagging in `docs/RELEASE.md`.
   - Addressed Codex review on PR #7 by documenting the two distinct pre-Packagist install paths: admin-on-Packagist/core-missing requires the core repository, while both-missing requires both core and admin repositories before `composer require`.
+
+## 2026-12-30
+
+- Started core 2.0 compatibility work on branch `cursor/pii-redactor-2-compat-2eb9`.
+- Confirmed `composer.json` previously required `padosoft/laravel-pii-redactor` `^1.1 || ^1.2 || dev-main`, which blocks AskMyDocs from installing admin 1.1.0 beside core 2.0.
+- Read core `CHANGELOG.md`, `UPGRADE.md`, and the `v2.0.0` release. Admin-facing APIs from core 1.2 remain. Breaking core changes that touch this package are Italian detector defaults, left-to-right strategy application, and `numbered` in `RedactionStrategyFactory::names()`.
+- Existing PHPUnit suite passed unchanged against core 2.0 after widening the Composer constraint, which supports a minor admin release instead of a major.
+- Adapted token-map listing to the core 1.4+/2.0 tenant column, exposed safe 2.0 settings, and added dual-line tests plus CI pins for core `1.5.0` and `2.0.0`.
+- Proposed release: `v1.2.0`. Do not merge or tag from this compatibility PR.
+- Local gates after the compatibility changes:
+  - `composer validate --strict` passed
+  - `vendor/bin/phpunit` on core `2.0.0`: 28 tests, 150 assertions
+  - `vendor/bin/phpunit` on core `1.5.0`: 28 tests, 140 assertions, 1 skipped (`numbered` is 2.0-only)
+  - `npm run typecheck`, `npm run test` (4 tests), `npm run e2e` (12 tests) passed
+  - Fresh Laravel host smoke is left to GitHub Actions (`pwsh` is not installed in this local environment)

@@ -49,3 +49,6 @@
 - GitHub Actions v4 emitted Node.js 20 deprecation warnings in this repo; use current Actions majors and keep CI on Node.js 24+ for the frontend toolchain.
 - Symfony/Laravel may normalize `Cache-Control` directive ordering on binary file responses. Tests should assert required directives are present instead of comparing one serialized order.
 - Composer install without manual VCS repositories requires both this admin package and the core `padosoft/laravel-pii-redactor` package to be indexed by Packagist. Publishing only the admin package cannot make the transitive core dependency resolvable, because dependency repository definitions are ignored by root host apps.
+- Core 1.2 is the minimum supported redactor because that release added the admin-ready APIs. Core 1.0/1.1 cannot satisfy this package even though they share the 1.x major.
+- Core 2.0 keeps those admin APIs. Compatibility is a widened Composer constraint plus tests, not a rewrite. Dual CI against `1.5.0` and `2.0.0` is required so a 2.0-only assertion cannot silently drop 1.x support.
+- When `pii_token_maps.tenant_id` exists, token-map listing must filter by the active tenant and still omit `original` and `tenant_id` from the JSON projection.

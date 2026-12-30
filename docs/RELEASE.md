@@ -57,13 +57,13 @@ git tag -a v1.0.1 -m "Release v1.0.1"
 git push origin v1.0.1
 ```
 
-`v1.0.1` is the current runtime release. PR #5 added package asset route test hardening after `v1.0.1` without changing runtime package behavior; it does not require a new runtime tag by itself.
+`v1.1.0` is the current runtime release.
 
-For the final docs/test-hardening ledger after `v1.0.1`:
+The next proposed runtime release is `v1.2.0`: core `^1.2 || ^2.0` compatibility, numbered-strategy playground support, tenant-scoped token maps, and dual-line CI. That work is a **minor** release because core 1.x support stays intact.
 
 ```bash
-git tag -a v1.0.2 -m "Release v1.0.2"
-git push origin v1.0.2
+git tag -a v1.2.0 -m "Release v1.2.0"
+git push origin v1.2.0
 ```
 
-Do not tag while GitHub Actions, Copilot review, or any review thread is pending.
+Do not tag while GitHub Actions, Copilot review, or any review thread is pending. Compatibility pull requests must not create the tag themselves.
