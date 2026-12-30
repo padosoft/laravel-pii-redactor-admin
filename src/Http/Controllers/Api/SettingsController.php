@@ -60,8 +60,9 @@ final class SettingsController extends Controller
         }
 
         if (is_array(config('pii-redactor.placeholders'))) {
+            $format = config('pii-redactor.placeholders.format');
             $settings['placeholders'] = [
-                'format' => (string) config('pii-redactor.placeholders.format', '[%s-%d]'),
+                'format' => is_string($format) && $format !== '' ? $format : '[%s-%d]',
                 'include_originals' => (bool) config('pii-redactor.placeholders.include_originals', false),
             ];
         }

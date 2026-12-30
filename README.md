@@ -217,6 +217,12 @@ This admin package accepts both maintained core lines:
 
 On core 2.0 the playground strategy list includes `numbered`. Scan and redact follow the core 2.0 Italian defaults (`address_it` civic-number threshold, `phone_it` grouped formats and date/amount guards). See [`UPGRADE.md`](UPGRADE.md) when moving an existing 1.1 admin install to 1.2.
 
+On core 1.4+ / 2.0 the token-map API lists only the active tenant. Multi-tenant operators do not see tokens that belong to other tenants.
+
+### Known limitation: admin audit listing is not tenant-scoped
+
+`/pii-redactor-admin/api/audit-events` reads `pii_redactor_admin_audit_events`. The shipped table has no tenant column, and `padosoft/laravel-pii-redactor` has no audit table (audit is a counts-only event). Multi-tenant hosts currently see admin audit metadata from every tenant. Tenant-scoped admin audit listing is planned and is not part of `v1.2.0`.
+
 ## Configuration
 
 `config/pii-redactor-admin.php` exposes:
@@ -331,9 +337,9 @@ Bug reports and feature ideas: [open an issue](https://github.com/padosoft/larav
 
 ## Release
 
-Current runtime release: [`v1.1.0`](https://github.com/padosoft/laravel-pii-redactor-admin/releases/tag/v1.1.0).
+Current runtime release: [`v1.2.0`](https://github.com/padosoft/laravel-pii-redactor-admin/releases/tag/v1.2.0).
 
-The next proposed runtime release is `v1.2.0`, which adds core `^2.0` compatibility while keeping `^1.2`. See [`CHANGELOG.md`](CHANGELOG.md), [`UPGRADE.md`](UPGRADE.md), and [`docs/RELEASE.md`](docs/RELEASE.md). Do not tag from a compatibility PR; tagging stays a separate release step.
+`v1.2.0` adds core `^2.0` compatibility while keeping `^1.2`. See [`CHANGELOG.md`](CHANGELOG.md), [`UPGRADE.md`](UPGRADE.md), and [`docs/RELEASE.md`](docs/RELEASE.md).
 
 ## License
 

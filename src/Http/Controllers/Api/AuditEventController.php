@@ -6,12 +6,15 @@ namespace Padosoft\PiiRedactorAdmin\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Schema;
 use Padosoft\PiiRedactorAdmin\Http\Controllers\Concerns\AuthorizesAdmin;
+use Padosoft\PiiRedactorAdmin\Http\Controllers\Concerns\ResolvesAdminTenant;
 use Padosoft\PiiRedactorAdmin\Models\PiiRedactorAdminAuditEvent;
 
 final class AuditEventController extends Controller
 {
     use AuthorizesAdmin;
+    use ResolvesAdminTenant;
 
     public function __invoke(Request $request): array
     {
@@ -23,7 +26,7 @@ final class AuditEventController extends Controller
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
         ]);
 
-        $events = PiiRedactorAdminAuditEvent::query()
+        $query = PiiRedactorAdminAuditEvent::query()
             ->select([
                 'id',
                 'event_type',
@@ -41,7 +44,16 @@ final class AuditEventController extends Controller
                 'updated_at',
             ])
             ->when($filters['event_type'] ?? null, fn ($query, $type) => $query->where('event_type', (string) $type))
-            ->when($filters['status_code'] ?? null, fn ($query, $status) => $query->where('status_code', (int) $status))
+            ->when($filters['status_code'] ?? null, fn ($query, $status) => $query->where('status_code', (int) $status));
+
+        // The shipped admin audit table has no tenant column, and the core
+        // package stores audit as a counts-only event rather than a table.
+        // Filter only when a host has added tenant_id to the admin audit table.
+        if (Schema::hasColumn('pii_redactor_admin_audit_events', 'tenant_id')) {
+            $query->where('tenant_id', $this->currentTenantId());
+        }
+
+        $events = $query
             ->latest('id')
             ->paginate($filters['per_page'] ?? 25);
 

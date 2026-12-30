@@ -142,4 +142,103 @@ final class CoreCompatibilityTest extends TestCase
             ->assertJsonMissing(['default-tenant@example.test'])
             ->assertJsonMissing(['other-tenant@example.test']);
     }
+
+    public function test_token_maps_honour_a_custom_tenant_resolver_for_list_search_and_counts(): void
+    {
+        $this->app['config']->set('pii-redactor.token_store.driver', 'database');
+
+        if (! Schema::hasColumn('pii_token_maps', 'tenant_id') || ! interface_exists('Padosoft\\PiiRedactor\\Contracts\\TenantResolver')) {
+            $this->markTestSkipped('Custom tenant resolvers require core 1.4 or later.');
+        }
+
+        DB::table('pii_token_maps')->insert([
+            [
+                'tenant_id' => 'tenant-a',
+                'token' => '[tok:email:aaaaaaaaaaaa]',
+                'original' => 'tenant-a-one@example.test',
+                'detector' => 'email',
+            ],
+            [
+                'tenant_id' => 'tenant-a',
+                'token' => '[tok:iban:aaaaaaaaaaaa]',
+                'original' => 'IT60X0542811101000000123456',
+                'detector' => 'iban',
+            ],
+            [
+                'tenant_id' => 'tenant-b',
+                'token' => '[tok:email:bbbbbbbbbbbb]',
+                'original' => 'tenant-b@example.test',
+                'detector' => 'email',
+            ],
+        ]);
+
+        $this->bindTenantResolver('tenant-a');
+
+        $this->getJson('/pii-redactor-admin/api/token-maps')
+            ->assertOk()
+            ->assertJsonPath('maps.total', 2)
+            ->assertJsonMissing(['[tok:email:bbbbbbbbbbbb]'])
+            ->assertJsonMissing(['tenant-a-one@example.test'])
+            ->assertJsonMissing(['tenant-b@example.test']);
+
+        $this->getJson('/pii-redactor-admin/api/token-maps?search=bbbbbbbbbbbb')
+            ->assertOk()
+            ->assertJsonPath('maps.total', 0)
+            ->assertJsonPath('maps.data', []);
+
+        $this->getJson('/pii-redactor-admin/api/token-maps?search=aaaaaaaaaaaa&detector=email')
+            ->assertOk()
+            ->assertJsonPath('maps.total', 1)
+            ->assertJsonPath('maps.data.0.token', '[tok:email:aaaaaaaaaaaa]');
+
+        $this->bindTenantResolver('tenant-b');
+
+        $this->getJson('/pii-redactor-admin/api/token-maps')
+            ->assertOk()
+            ->assertJsonPath('maps.total', 1)
+            ->assertJsonPath('maps.data.0.token', '[tok:email:bbbbbbbbbbbb]')
+            ->assertJsonMissing(['[tok:email:aaaaaaaaaaaa]'])
+            ->assertJsonMissing(['[tok:iban:aaaaaaaaaaaa]']);
+    }
+
+    public function test_token_maps_fail_closed_when_the_tenant_resolver_returns_an_empty_id(): void
+    {
+        $this->app['config']->set('pii-redactor.token_store.driver', 'database');
+
+        if (! Schema::hasColumn('pii_token_maps', 'tenant_id') || ! interface_exists('Padosoft\\PiiRedactor\\Contracts\\TenantResolver')) {
+            $this->markTestSkipped('Empty tenant resolver handling requires core 1.4 or later.');
+        }
+
+        $this->bindTenantResolver('');
+
+        $this->getJson('/pii-redactor-admin/api/token-maps')
+            ->assertStatus(500)
+            ->assertJsonPath('message', 'The PII redactor tenant resolver returned an empty tenant id.');
+    }
+
+    public function test_settings_fall_back_when_placeholder_format_is_not_a_string(): void
+    {
+        if (! $this->coreIsAtLeast('2.0.0')) {
+            $this->markTestSkipped('Placeholder settings require core 2.0.');
+        }
+
+        $this->app['config']->set('pii-redactor.placeholders.format', ['[%s-%d]']);
+
+        $this->getJson('/pii-redactor-admin/api/settings')
+            ->assertOk()
+            ->assertJsonPath('redactor.placeholders.format', '[%s-%d]');
+    }
+
+    private function bindTenantResolver(string $tenantId): void
+    {
+        $this->app->instance('Padosoft\\PiiRedactor\\Contracts\\TenantResolver', new class($tenantId) implements \Padosoft\PiiRedactor\Contracts\TenantResolver
+        {
+            public function __construct(private readonly string $tenantId) {}
+
+            public function currentTenantId(): string
+            {
+                return $this->tenantId;
+            }
+        });
+    }
 }

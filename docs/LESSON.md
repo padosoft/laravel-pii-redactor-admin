@@ -52,4 +52,6 @@
 - Core 1.2 is the minimum supported redactor because that release added the admin-ready APIs. Core 1.0/1.1 cannot satisfy this package even though they share the 1.x major.
 - Core 2.0 keeps those admin APIs. Compatibility is a widened Composer constraint plus tests, not a rewrite. Dual CI against `1.5.0` and `2.0.0` is required so a 2.0-only assertion cannot silently drop 1.x support.
 - When `pii_token_maps.tenant_id` exists, token-map listing must filter by the active tenant and still omit `original` and `tenant_id` from the JSON projection.
+- An empty `TenantResolver::currentTenantId()` must fail the token-map request. Falling back to the default tenant would show another tenant's vault.
+- `/audit-events` reads `pii_redactor_admin_audit_events`, which has no tenant column. The core package has no audit table. Document that multi-tenant admin audit listing is unscoped until a planned schema change.
 - GitHub `ubuntu-latest` now resolves to Ubuntu 26.04. Playwright 1.59.1 fails `playwright install --with-deps chromium` there with `Playwright does not support chromium on ubuntu26.04-x64`. Pin CI to `ubuntu-24.04` until Playwright is upgraded to 1.61 or later.

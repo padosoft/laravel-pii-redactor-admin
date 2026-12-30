@@ -10,10 +10,12 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Padosoft\PiiRedactorAdmin\Http\Controllers\Concerns\AuthorizesAdmin;
+use Padosoft\PiiRedactorAdmin\Http\Controllers\Concerns\ResolvesAdminTenant;
 
 final class TokenMapController extends Controller
 {
     use AuthorizesAdmin;
+    use ResolvesAdminTenant;
 
     public function __invoke(Request $request): array
     {
@@ -75,20 +77,5 @@ final class TokenMapController extends Controller
     private function emptyMaps(int $perPage): array
     {
         return (new LengthAwarePaginator([], 0, $perPage, 1))->toArray();
-    }
-
-    private function currentTenantId(): string
-    {
-        $resolverClass = 'Padosoft\\PiiRedactor\\Contracts\\TenantResolver';
-        if (interface_exists($resolverClass) && app()->bound($resolverClass)) {
-            $tenantId = app($resolverClass)->currentTenantId();
-            if (is_string($tenantId) && $tenantId !== '') {
-                return $tenantId;
-            }
-        }
-
-        $configured = config('pii-redactor.tenant.default_id', 'default');
-
-        return is_string($configured) && $configured !== '' ? $configured : 'default';
     }
 }

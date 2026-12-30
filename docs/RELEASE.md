@@ -57,13 +57,11 @@ git tag -a v1.0.1 -m "Release v1.0.1"
 git push origin v1.0.1
 ```
 
-`v1.1.0` is the current runtime release.
-
-The next proposed runtime release is `v1.2.0`: core `^1.2 || ^2.0` compatibility, numbered-strategy playground support, tenant-scoped token maps, and dual-line CI. That work is a **minor** release because core 1.x support stays intact.
+`v1.2.0` is the current runtime release: core `^1.2 || ^2.0` compatibility, numbered-strategy playground support, tenant-scoped token maps, and dual-line CI. That work is a **minor** release because core 1.x support stays intact.
 
 ```bash
 git tag -a v1.2.0 -m "Release v1.2.0"
 git push origin v1.2.0
 ```
 
-Do not tag while GitHub Actions, Copilot review, or any review thread is pending. Compatibility pull requests must not create the tag themselves.
+Do not tag while GitHub Actions, Copilot review, or any review thread is pending.
