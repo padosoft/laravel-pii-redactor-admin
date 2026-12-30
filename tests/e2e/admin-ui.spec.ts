@@ -51,6 +51,9 @@ test('playground scans and redacts while raw samples are disabled', async ({ pag
   await page.getByRole('button', { name: 'tokenise', exact: true }).click();
   await page.getByRole('button', { name: 'Redact' }).click();
   await expect(page.getByText('"output": "[REDACTED]"')).toBeVisible();
+  await page.getByRole('button', { name: 'numbered', exact: true }).click();
+  await page.getByRole('button', { name: 'Redact' }).click();
+  await expect(page.getByText('"strategy": "numbered"')).toBeVisible();
 });
 
 test('token map omits original and detokenise requires arm flow', async ({ page }) => {

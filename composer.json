@@ -18,7 +18,7 @@
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.0",
-        "padosoft/laravel-pii-redactor": "^1.1 || ^1.2 || dev-main"
+        "padosoft/laravel-pii-redactor": "^1.2 || ^2.0"
     },
     "require-dev": {
         "laravel/pint": "^1.18",

@@ -37,6 +37,7 @@
   - [Only this package on Packagist](#only-this-package-on-packagist)
   - [Neither package on Packagist](#neither-package-on-packagist)
   - [Local development from a checkout](#local-development-from-a-checkout)
+- [Core 1.x and 2.0](#core-1x-and-20)
 - [Configuration](#configuration)
 - [Authorization](#authorization)
 - [Security Model](#security-model)
@@ -96,6 +97,7 @@ GDPR-grade PII redaction is only half the story — operators still need a **saf
 | --- | --- |
 | PHP | `^8.3` |
 | Laravel | `^13.0` |
+| Core package | `padosoft/laravel-pii-redactor` `^1.2 \|\| ^2.0` |
 | Composer | `^2.7` |
 | Node.js | `>=24` (only needed if you want to rebuild assets) |
 | Database | Anything Laravel supports (MySQL, PostgreSQL, SQLite…) |
@@ -106,7 +108,7 @@ GDPR-grade PII redaction is only half the story — operators still need a **saf
 
 ## Quick Start (5 minutes, junior-dev friendly)
 
-> Follow these steps top-to-bottom on a Laravel 13 app where [`padosoft/laravel-pii-redactor`](https://github.com/padosoft/laravel-pii-redactor) is already installed and migrated.
+> Follow these steps top-to-bottom on a Laravel 13 app where [`padosoft/laravel-pii-redactor`](https://github.com/padosoft/laravel-pii-redactor) `^1.2` or `^2.0` is already installed and migrated.
 
 ### 1. Install the package
 
@@ -205,6 +207,21 @@ php artisan migrate
 ```
 
 > Composer ignores repositories declared **inside** a dependency, so you must declare the core package repository in the **host app** if it isn't on Packagist.
+
+## Core 1.x and 2.0
+
+This admin package accepts both maintained core lines:
+
+- `padosoft/laravel-pii-redactor` `^1.2` — original admin-ready APIs
+- `padosoft/laravel-pii-redactor` `^2.0` — same APIs plus numbered placeholders and the updated Italian detectors
+
+On core 2.0 the playground strategy list includes `numbered`. Scan and redact follow the core 2.0 Italian defaults (`address_it` civic-number threshold, `phone_it` grouped formats and date/amount guards). See [`UPGRADE.md`](UPGRADE.md) when moving an existing 1.1 admin install to 1.2.
+
+On core 1.4+ / 2.0 the token-map API lists only the active tenant. Multi-tenant operators do not see tokens that belong to other tenants.
+
+### Known limitation: admin audit listing is not tenant-scoped
+
+`/pii-redactor-admin/api/audit-events` reads `pii_redactor_admin_audit_events`. The shipped table has no tenant column, and `padosoft/laravel-pii-redactor` has no audit table (audit is a counts-only event). Multi-tenant hosts currently see admin audit metadata from every tenant. Tenant-scoped admin audit listing is planned and is not part of `v1.2.0`.
 
 ## Configuration
 
@@ -320,9 +337,9 @@ Bug reports and feature ideas: [open an issue](https://github.com/padosoft/larav
 
 ## Release
 
-Current runtime release: [`v1.0.1`](https://github.com/padosoft/laravel-pii-redactor-admin/releases/tag/v1.0.1).
+Current runtime release: [`v1.2.0`](https://github.com/padosoft/laravel-pii-redactor-admin/releases/tag/v1.2.0).
 
-`v1.0.2` is reserved for the final docs/test-hardening ledger after `v1.0.1`. See [`docs/RELEASE.md`](docs/RELEASE.md) for the full release procedure.
+`v1.2.0` adds core `^2.0` compatibility while keeping `^1.2`. See [`CHANGELOG.md`](CHANGELOG.md), [`UPGRADE.md`](UPGRADE.md), and [`docs/RELEASE.md`](docs/RELEASE.md).
 
 ## License
 

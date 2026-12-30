@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Padosoft\PiiRedactorAdmin\Tests\Feature;
 
+use Composer\InstalledVersions;
 use Orchestra\Testbench\TestCase as Orchestra;
 use Padosoft\PiiRedactor\PiiRedactorServiceProvider;
+use Padosoft\PiiRedactor\Strategies\RedactionStrategyFactory;
 use Padosoft\PiiRedactorAdmin\PiiRedactorAdminServiceProvider;
 
 abstract class TestCase extends Orchestra
@@ -36,5 +38,28 @@ abstract class TestCase extends Orchestra
     protected function defineDatabaseMigrations(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../../database/migrations');
+    }
+
+    protected function corePackageVersion(): string
+    {
+        return InstalledVersions::getPrettyVersion('padosoft/laravel-pii-redactor') ?? 'dev-main';
+    }
+
+    protected function coreIsAtLeast(string $version): bool
+    {
+        $installed = InstalledVersions::getVersion('padosoft/laravel-pii-redactor');
+        if (! is_string($installed) || $installed === '') {
+            return false;
+        }
+
+        return version_compare($installed, $version, '>=');
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function advertisedStrategies(): array
+    {
+        return array_values(array_map('strval', $this->app->make(RedactionStrategyFactory::class)->names()));
     }
 }

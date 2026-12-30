@@ -10,10 +10,12 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Padosoft\PiiRedactorAdmin\Http\Controllers\Concerns\AuthorizesAdmin;
+use Padosoft\PiiRedactorAdmin\Http\Controllers\Concerns\ResolvesAdminTenant;
 
 final class TokenMapController extends Controller
 {
     use AuthorizesAdmin;
+    use ResolvesAdminTenant;
 
     public function __invoke(Request $request): array
     {
@@ -54,6 +56,13 @@ final class TokenMapController extends Controller
             ->when($payload['search'] ?? null, fn (Builder $query, $search) => $query->whereRaw("token LIKE ? ESCAPE '\\'", ['%'.addcslashes((string) $search, '\\%_').'%']))
             ->orderByDesc('created_at')
             ->orderByDesc('token');
+
+        // Core 1.4+ scopes the vault by tenant. Listing every tenant would leak
+        // token identifiers across the isolation boundary that detokenise already
+        // honours. Core 1.2 has no tenant_id column, so the filter stays off.
+        if ($schema->hasColumn($table, 'tenant_id')) {
+            $query->where('tenant_id', $this->currentTenantId());
+        }
 
         return [
             'available' => true,

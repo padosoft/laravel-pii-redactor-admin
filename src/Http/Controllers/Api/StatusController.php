@@ -22,18 +22,22 @@ final class StatusController extends Controller
         return [
             'package' => [
                 'name' => 'padosoft/laravel-pii-redactor-admin',
-                'version' => $this->packageVersion(),
+                'version' => $this->packageVersion('padosoft/laravel-pii-redactor-admin'),
                 'enabled' => (bool) config('pii-redactor-admin.enabled', false),
+            ],
+            'core' => [
+                'name' => 'padosoft/laravel-pii-redactor',
+                'version' => $this->packageVersion('padosoft/laravel-pii-redactor'),
             ],
             'strategies' => $strategies->names(),
             'snapshot' => $inspector->snapshot(),
         ];
     }
 
-    private function packageVersion(): string
+    private function packageVersion(string $package): string
     {
-        if (InstalledVersions::isInstalled('padosoft/laravel-pii-redactor-admin')) {
-            return InstalledVersions::getPrettyVersion('padosoft/laravel-pii-redactor-admin') ?? 'dev-main';
+        if (InstalledVersions::isInstalled($package)) {
+            return InstalledVersions::getPrettyVersion($package) ?? 'dev-main';
         }
 
         return 'dev-main';
