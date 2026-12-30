@@ -295,3 +295,4 @@
   - `vendor/bin/phpunit` on core `1.5.0`: 28 tests, 140 assertions, 1 skipped (`numbered` is 2.0-only)
   - `npm run typecheck`, `npm run test` (4 tests), `npm run e2e` (12 tests) passed
   - Fresh Laravel host smoke is left to GitHub Actions (`pwsh` is not installed in this local environment)
+- GitHub Actions on PR #42 failed at Playwright install because `ubuntu-latest` is now Ubuntu 26.04 and Playwright 1.59.1 does not support that image. PHPUnit, typecheck, Vitest, and Vite build had already passed on both core pins. CI is pinned to `ubuntu-24.04` so the existing Playwright version can install Chromium again.
